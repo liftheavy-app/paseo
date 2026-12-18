@@ -237,8 +237,8 @@ function render() {
 let map, pinLayer, routeLayer, markers = new Map(), basemapOn = false;
 function initMap() {
   map = L.map('map', { zoomControl: true, attributionControl: true }).setView([HOME.lat, HOME.lng], 14);
-  const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd', maxZoom: 19, attribution: '© OpenStreetMap contributors © CARTO',
+  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
   let ok = 0, bad = 0;
   tiles.on('tileload', () => { ok++; });
