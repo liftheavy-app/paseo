@@ -1,0 +1,17 @@
+{
+  "home": {
+    "label": "Home",
+    "address": "89 E Dedham St, Boston, MA 02118",
+    "lat": 42.3384952,
+    "lng": -71.0690521
+  },
+  "days_ahead": 9,
+  "list_delay_seconds": 2,
+  "detail_delay_seconds": 0.75,
+  "detail_refresh_days": 7,
+  "route_delay_seconds": 1.1,
+  "max_route_km": 16,
+  "user_agent": "Paseo personal events map (non-commercial, refreshes twice a day)",
+  "route_shape_km": 4.5,
+  "route_shapes_per_run": 400
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paseo</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Paseo">
+<meta name="theme-color" content="#a8382a">
+<meta name="claude:search" content="Paseo is a personal Boston events finder built on The Boston Calendar. Filter events by today, tomorrow, this weekend or this week, see free events first, and read the time, place and price at a glance. An interactive map shows every event with its price around a home base, with distance rings and walking routes, like a walking map crossed with an events listing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#fff" opacity=".16"/><circle cx="24" cy="10" r="3.6" fill="#fff"/><path d="M23 15l-5 4-2 7M23 15l2 9 5 4M21 24l-4 11M25 24l3 11" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <div><h1>Paseo</h1><p>Boston events worth the walk</p></div>
+  </div>
+  <p class="meta" id="meta">Loading events…</p>
+</header>
+
+<section class="controls" id="controls" aria-label="Filters">
+  <div class="row">
+    <div class="seg" id="when" role="group" aria-label="When"></div>
+    <div class="seg viewswitch" id="viewswitch" role="group" aria-label="View">
+      <button type="button" data-view="list" aria-pressed="true">List</button>
+      <button type="button" data-view="map" aria-pressed="false">Map</button>
+    </div>
+    <button type="button" class="chip filtersbtn" id="filtersBtn" aria-expanded="false" aria-controls="chips">Filters</button>
+  </div>
+  <div class="row scrolly more" id="chips">
+    <button type="button" class="chip freechip" id="free" aria-pressed="false">Free only</button>
+  </div>
+  <div class="row more">
+    <label class="sel">Walk <select id="walk"></select></label>
+    <label class="sel">Sort <select id="sort"></select></label>
+    <button type="button" class="chip" id="kids" aria-pressed="false">Hide kids' events</button>
+    <input id="q" type="search" placeholder="Search events or venues" aria-label="Search events or venues">
+  </div>
+  <p class="summary" id="summary"></p>
+</section>
+
+<main class="layout">
+  <section class="list" id="list" aria-live="polite"><p class="empty">Loading this week's events…</p></section>
+  <aside class="mapwrap" aria-label="Map">
+    <div id="map"></div>
+    <div class="legend" id="legend">
+      <span><i class="dot" style="background:#1f7346"></i>Free</span>
+      <span><i class="dot" style="background:#1b5e8c"></i>Paid</span>
+      <span><i class="dot" style="background:#a8382a;border-radius:50%"></i>Home</span>
+      <label><input type="checkbox" id="ogmap"> Ongoing too</label>
+    </div>
+    <div class="routebox" id="routebox" hidden></div>
+  </aside>
+</main>
+
+<footer>
+  Events come from <a href="https://www.thebostoncalendar.com" target="_blank" rel="noopener">The Boston Calendar</a>; each one links back to its listing, so check there before you head out.
+  Walking routes use OpenStreetMap data via the FOSSGIS routing service. Map © OpenStreetMap contributors, © CARTO.
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
